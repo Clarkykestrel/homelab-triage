@@ -4,6 +4,7 @@ from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import interrupt
 
+from assess import assess
 from tools import get_status, restart_vm
 
 
@@ -21,24 +22,6 @@ def collect(state: TriageState) -> dict:
     return {"status": get_status(state["scenario"])}
 
 
-def assess(state: TriageState) -> dict:
-    """Placeholder rules; replaced by the LLM next."""
-    s, issues = state["status"], []
-    for vm in s["vms"]:
-        if vm["status"] != "running" and vm["should_run"]:
-            issues.append({"summary": f"VM {vm['name']} is stopped", "severity": "high",
-                           "action": {"type": "restart_vm", "vm_id": vm["id"]}})
-    for d in s["disks"]:
-        if d["used_pct"] >= 90:
-            issues.append({"summary": f"Disk {d['name']} at {d['used_pct']}%", "severity": "high",
-                           "action": {"type": "disk_cleanup", "disk": d["name"]}})
-        elif d["used_pct"] >= 80:
-            issues.append({"summary": f"Disk {d['name']} at {d['used_pct']}%", "severity": "low", "action": None})
-    for b in s["backups"]:
-        if b["last_result"] != "ok":
-            issues.append({"summary": f"Backup of {b['vm']} failed", "severity": "medium",
-                           "action": {"type": "rerun_backup", "vm": b["vm"]}})
-    return {"issues": issues}
 
 
 def route_after_assess(state: TriageState) -> str:
