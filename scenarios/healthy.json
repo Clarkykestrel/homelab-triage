@@ -1,0 +1,10 @@
+{
+  "vms": [
+    {"id": 101, "name": "media-server", "status": "running", "should_run": true},
+    {"id": 102, "name": "dns", "status": "running", "should_run": true},
+    {"id": 103, "name": "test-sandbox", "status": "stopped", "should_run": false}
+  ],
+  "disks": [{"name": "local-lvm", "used_pct": 61}],
+  "backups": [{"vm": "media-server", "last_result": "ok", "age_hours": 9}],
+  "ha_integrations": [{"name": "hue", "state": "loaded"}, {"name": "mqtt", "state": "loaded"}]
+}
