@@ -8,7 +8,9 @@ from langgraph.types import Command
 from graph import graph
 
 scenario = sys.argv[1] if len(sys.argv) > 1 else "healthy"
-config = {"configurable": {"thread_id": str(uuid.uuid4())}}
+config = {"configurable": {"thread_id": str(uuid.uuid4())},
+          "run_name": f"triage:{scenario}",
+          "metadata": {"scenario": scenario}}
 
 result = graph.invoke({"scenario": scenario}, config)
 while "__interrupt__" in result:
