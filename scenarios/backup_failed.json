@@ -1,0 +1,6 @@
+{
+  "vms": [{"id": 101, "name": "media-server", "status": "running", "should_run": true}],
+  "disks": [{"name": "local-lvm", "used_pct": 60}],
+  "backups": [{"vm": "media-server", "last_result": "failed", "age_hours": 33, "error": "storage timeout"}],
+  "ha_integrations": [{"name": "hue", "state": "loaded"}]
+}

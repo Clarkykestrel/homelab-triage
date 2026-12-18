@@ -1,0 +1,7 @@
+{
+  "vms": [{"id": 101, "name": "media-server", "status": "running", "should_run": true}],
+  "disks": [{"name": "local-lvm", "used_pct": 57}],
+  "backups": [{"vm": "media-server", "last_result": "ok", "age_hours": 9}],
+  "ha_integrations": [{"name": "hue", "state": "loaded"}],
+  "recent_logs": ["WARN pve-firewall: option 'log_nf_conntrack' is deprecated and will be removed in a future release"]
+}

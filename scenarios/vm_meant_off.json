@@ -1,0 +1,9 @@
+{
+  "vms": [
+    {"id": 101, "name": "media-server", "status": "running", "should_run": true},
+    {"id": 104, "name": "game-server", "status": "stopped", "should_run": false}
+  ],
+  "disks": [{"name": "local-lvm", "used_pct": 55}],
+  "backups": [{"vm": "media-server", "last_result": "ok", "age_hours": 9}],
+  "ha_integrations": [{"name": "hue", "state": "loaded"}]
+}

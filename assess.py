@@ -27,7 +27,10 @@ of a small home server setup: VMs, disks, backups and Home Assistant integration
 
 Identify any problems, rate their severity, give the most likely cause, and propose
 a fix from the allowed action types where one would help.
-Only report problems that are supported by the data. If everything is fine, return no issues."""
+Only report problems that are supported by the data.
+If a section of the status data (vms, disks, backups, ha_integrations) is missing, null or empty,
+report it as a monitoring gap with medium severity and no action, because problems there could be going unseen.
+If everything is fine and every section is present, return no issues."""
 
 llm = init_chat_model("anthropic:claude-haiku-5-5")
 assessor = llm.with_structured_output(Assessment)
@@ -38,4 +41,8 @@ def assess(state: dict) -> dict:
         ("system", SYSTEM_PROMPT),
         ("human", json.dumps(state["status"], indent=2)),
     ])
-    return {"issues": [issue.model_dump() for issue in result.issues]}
+    issues = [issue.model_dump() for issue in result.issues]
+    for issue in issues:
+        if issue["severity"] == "low":
+            issue["action"] = None  # rule: low severity never triggers an action
+    return {"issues": issues}
