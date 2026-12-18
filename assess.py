@@ -30,7 +30,9 @@ a fix from the allowed action types where one would help.
 Only report problems that are supported by the data.
 If a section of the status data (vms, disks, backups, ha_integrations) is missing, null or empty,
 report it as a monitoring gap with medium severity and no action, because problems there could be going unseen.
-If everything is fine and every section is present, return no issues."""
+Mention warnings in recent_logs (for example deprecations) as low severity with no action,
+so they are on the radar before an upgrade.
+Only return no issues if every section is present and there is nothing worth mentioning."""
 
 llm = init_chat_model("anthropic:claude-haiku-5-5")
 assessor = llm.with_structured_output(Assessment)
