@@ -2,7 +2,7 @@
 
 A small LangGraph agent that checks the health of a (mock) homelab, works out what's wrong and how serious it is, and proposes a fix. Anything that would change the system **pauses for human approval** first. Evaluation is done in LangSmith, through both the SDK and the UI.
 
-It's a small version of support triage: diagnose, judge severity, decide what to fix and what to escalate.
+I wanted to build something practical that I'd actually use, based on my own homelab, rather than a theoretical example.
 
 All data is mock. The tools read JSON scenario files rather than calling real Proxmox or Home Assistant APIs, so every run is repeatable and no real infrastructure data is sent anywhere.
 
